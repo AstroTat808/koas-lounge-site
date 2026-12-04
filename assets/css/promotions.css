@@ -384,20 +384,20 @@
 }
 /* KOA PROMO INITIALS REMOVAL END */
 
-/* Show the lounge's pool table without obscuring the racked balls. */
+/* Keep the approved Wednesday image visible without decorative overlays. */
 .koa-promo-card--pool .koa-promo-card__image {
-  object-position: center 55%;
-  filter: saturate(1.04) contrast(1.01);
+  object-position: center 61%;
+  filter: none;
 }
 .koa-promo-card--pool:hover .koa-promo-card__image {
-  filter: saturate(1.08) contrast(1.02);
+  filter: none;
 }
 .koa-promo-card--pool .koa-promo-card__image ~ .koa-promo-card__symbol,
 .koa-promo-card--pool .koa-promo-card__image ~ .koa-promo-card__orb {
   display: none;
 }
 .koa-promo-card--pool .koa-promo-card__art:has(.koa-promo-card__image)::before {
-  background: linear-gradient(180deg, rgba(6,10,16,.02), rgba(7,11,18,.18));
+  background: none;
 }
 .koa-promo-card--pool .koa-promo-card__art:has(.koa-promo-card__image)::after {
   background: none;
