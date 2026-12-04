@@ -5,7 +5,7 @@
     brand: {
       name: "Koa's Lounge",
       tagline: "Taste Aloha",
-      description: "Craft cocktails, live music, game nights, and after-dark island energy in the heart of Pāhoa.",
+      description: "Craft cocktails, live music, dancing, and after-dark island energy in the heart of Pāhoa.",
       logo: "/assets/images/logo.png",
       footerLine: "Craft cocktails · Live nights · Pāhoa, Hawaiʻi"
     },
@@ -27,7 +27,7 @@
       { label: "About", href: "/about.html" },
       { label: "Events", href: "/events.html" },
       { label: "Koa's After Dark", href: "/after-dark.html" },
-      { label: "Game Nights", href: "/game-nights.html" },
+      { label: "Weekly Entertainment", href: "/#weekly-entertainment" },
       { label: "Menu", href: "/menu.html" },
       { label: "Contact", href: "/contact.html" },
       { label: "Band Booking", href: "/band-booking.html" }
