@@ -11,7 +11,7 @@
   <title>Koa's Lounge | Live Music, DJs, Cocktails & Late Nights in Pāhoa</title>
   <meta
     name="description"
-    content="Koa's Lounge in Pāhoa, Hawaiʻi features live music, DJs, handcrafted cocktails, and unforgettable late-night energy. See what's happening tonight."
+    content="Koa's Lounge in Pāhoa, Hawaiʻi features Monday line dancing, live music, DJs, handcrafted cocktails, and late-night energy. See what's happening tonight."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,6 +24,113 @@
   <link rel="stylesheet" href="assets/css/styles.css?v=6" />
 
   <style>
+    /* Weekly line dancing feature */
+    .home-monday {
+      padding: clamp(30px, 5vw, 64px) 0 0;
+    }
+    .home-monday__card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+      align-items: stretch;
+      overflow: hidden;
+      border: 1px solid rgba(105,246,237,0.28);
+      border-radius: 28px;
+      background: linear-gradient(115deg, #101b25 0%, #131424 58%, #231733 100%);
+      box-shadow: 0 24px 70px rgba(0,0,0,0.25);
+    }
+    .home-monday__copy {
+      padding: clamp(24px, 4vw, 52px);
+      min-width: 0;
+    }
+    .home-monday__eyebrow {
+      margin: 0 0 12px;
+      color: #69f6ed;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .home-monday h2 {
+      margin: 0 0 14px;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: #fff;
+    }
+    .home-monday__description {
+      max-width: 52ch;
+      margin: 0 0 20px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.82);
+    }
+    .home-monday__meta {
+      margin: 0 0 22px;
+      color: #d8e7ed;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+    .home-monday__art {
+      position: relative;
+      min-width: 0;
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      padding: 28px 20px;
+      overflow: hidden;
+      border-left: 1px solid rgba(255,255,255,0.10);
+      background:
+        radial-gradient(ellipse at 85% 15%, rgba(183,136,255,0.23), transparent 55%),
+        radial-gradient(ellipse at 15% 85%, rgba(3,255,246,0.16), transparent 55%),
+        repeating-linear-gradient(135deg, transparent 0 36px, rgba(255,255,255,0.035) 36px 37px);
+      text-align: center;
+    }
+    .home-monday__art strong {
+      display: block;
+      color: #69f6ed;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.6rem, 5.2vw, 4.8rem);
+      line-height: 1;
+      white-space: nowrap;
+      letter-spacing: -0.04em;
+    }
+    .home-monday__art span {
+      margin-top: 12px;
+      color: #eee3ff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+    }
+    .home-stage__monday-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: 100%;
+      margin-top: 1.3rem;
+      color: #69f6ed;
+      font-weight: 800;
+      line-height: 1.5;
+      font-size: 0.9rem;
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+    .home-stage__monday-link:hover { color: #fff; }
+    .home-stage__monday-link:focus-visible,
+    .home-monday a:focus-visible {
+      outline: 2px solid #69f6ed;
+      outline-offset: 5px;
+    }
+    #line-dancing-mondays, #home-calendar-heading { scroll-margin-top: 100px; }
+    @media (max-width: 760px) {
+      .home-monday__card { grid-template-columns: minmax(0, 1fr); }
+      .home-monday__art {
+        border-left: 0;
+        border-top: 1px solid rgba(255,255,255,0.10);
+        min-height: 138px;
+      }
+    }
+
     .home-hero {
       padding: 64px 0 42px;
     }
@@ -459,6 +566,8 @@
         <a class="btn-outline" href="menu.html">Explore the Menu</a>
       </div>
 
+      <a class="home-stage__monday-link" href="#line-dancing-mondays">New at Koa&rsquo;s: Line dancing every Monday <span aria-hidden="true">&rarr;</span></a>
+
       <div class="home-stage__signature">
         <span>Your night. Your people. Your Koa&rsquo;s.</span>
         <strong>#MeetMeAtKoas</strong>
@@ -516,6 +625,24 @@
   </div>
 </section>
 
+
+    <section class="home-monday" id="line-dancing-mondays" aria-labelledby="home-monday-title">
+      <div class="container">
+        <div class="home-monday__card">
+          <div class="home-monday__copy">
+            <p class="home-monday__eyebrow">New at Koa's &middot; Every Monday</p>
+            <h2 id="home-monday-title">Line Dancing Mondays.</h2>
+            <p class="home-monday__description">Give Monday a little more rhythm. Grab your friends, hit the dance floor, and start the week with music, movement, and good company at Koa's Lounge.</p>
+            <p class="home-monday__meta"><strong>Doors open at 5 PM.</strong> Check our live calendar for dance session times.</p>
+            <a class="btn" href="#home-calendar-heading">See the Event Calendar</a>
+          </div>
+          <div class="home-monday__art" aria-hidden="true">
+            <strong>5 &middot; 6 &middot; 7 &middot; 8</strong>
+            <span>Find your rhythm at Koa's</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="home-calendar-section" aria-labelledby="home-calendar-heading">
   <div class="container">
@@ -601,9 +728,9 @@
   <script src="assets/js/app.js"></script>
   <script src="assets/js/site-config.js"></script>
   <script src="assets/js/image-config.js"></script>
-  <script src="assets/js/home-events.js?v=10"></script>
+  <script src="assets/js/home-events.js?v=11"></script>
   <div data-site-footer></div>
-  <script src="assets/js/business-config.js?v=4"></script>
+  <script src="assets/js/business-config.js?v=5"></script>
   <script src="assets/js/business-hours.js?v=4"></script>
   <script src="/assets/js/footer-config.js"></script>
   <script src="/assets/js/site-footer.js"></script>
