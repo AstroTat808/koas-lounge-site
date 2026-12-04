@@ -173,25 +173,15 @@
   color: rgba(255,255,255,.92);
 }
 
-.koa-promo-card--race .koa-promo-card__art::after {
+.koa-promo-card--latin .koa-promo-card__art::after {
   z-index: 1;
   background:
     linear-gradient(135deg, rgba(103,242,227,.28), transparent 40%),
     linear-gradient(315deg, rgba(142,99,255,.32), transparent 52%);
 }
-.koa-promo-card--race .koa-promo-card__orb--one { background: var(--promo-aqua); }
-.koa-promo-card--race .koa-promo-card__orb--two { background: var(--promo-purple); }
-.koa-promo-card--race .koa-promo-card__symbol::before { content: "MK"; }
-
-.koa-promo-card--field .koa-promo-card__art::after {
-  z-index: 1;
-  background:
-    linear-gradient(135deg, rgba(240,198,120,.2), transparent 40%),
-    linear-gradient(315deg, rgba(43,182,217,.22), transparent 48%);
-}
-.koa-promo-card--field .koa-promo-card__orb--one { background: var(--promo-gold); }
-.koa-promo-card--field .koa-promo-card__orb--two { background: var(--promo-teal); }
-.koa-promo-card--field .koa-promo-card__symbol::before { content: "FF"; }
+.koa-promo-card--latin .koa-promo-card__orb--one { background: var(--promo-aqua); }
+.koa-promo-card--latin .koa-promo-card__orb--two { background: var(--promo-purple); }
+.koa-promo-card--latin .koa-promo-card__symbol::before { content: "TUE"; }
 
 .koa-promo-card--night .koa-promo-card__art::after {
   z-index: 1;
