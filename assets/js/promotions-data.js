@@ -5,7 +5,7 @@
     heading: {
       eyebrow: "Weekly favorites at Koa's",
       title: "More reasons to meet at Koa's.",
-      copy: "Make Tuesday your weekly meet-up, then discover the rotating live music and DJ lineup at Koa's After Dark."
+      copy: "Make Tuesday your weekly meet-up, enjoy Wednesday specials and pool, then discover the rotating live music and DJ lineup at Koa's After Dark."
     },
     items: [
       {
@@ -21,6 +21,19 @@
         href: "/#weekly-entertainment",
         theme: "latin",
         imageKey: "galleryTwo"
+      },
+      {
+        id: "wednesday-at-koas",
+        active: true,
+        status: "Every Wednesday",
+        statusTone: "live",
+        eyebrow: "Happy Hour + Pool",
+        title: "Wednesdays at Koa’s.",
+        description: "All-day happy hour, free casual pool, and a weekly pool tournament. Come for the specials, stay for the competition.",
+        meta: ["Happy hour: 5–10 PM", "Free pool", "$10 tournament entry"],
+        ctaLabel: "See Wednesday's Lineup",
+        href: "/#wednesday-at-koas",
+        theme: "pool"
       },
       {
         id: "after-dark",
