@@ -230,7 +230,7 @@
       outline: 2px solid #69f6ed;
       outline-offset: 5px;
     }
-    #line-dancing-mondays, #home-calendar-heading { scroll-margin-top: 100px; }
+    #line-dancing-mondays, #wednesday-at-koas, #home-calendar-heading { scroll-margin-top: 100px; }
     @media (max-width: 760px) {
       .home-monday__card { grid-template-columns: minmax(0, 1fr); }
       .home-monday__art {
@@ -612,7 +612,7 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/site-footer.css">
-  <link rel="stylesheet" href="assets/css/promotions.css?v=3">
+  <link rel="stylesheet" href="assets/css/promotions.css?v=4">
   <link rel="stylesheet" href="assets/css/home-page.css">
   <link rel="stylesheet" href="assets/css/home-calendar.css?v=1">
 </head>
@@ -784,12 +784,22 @@
               <p>Latin rhythms and good company all evening.</p>
             </div>
           </li>
-          <li class="home-weekly__day">
-            <p class="home-weekly__label">Wednesday</p>
+          <li class="home-weekly__day home-weekly__day--new" id="wednesday-at-koas">
+            <p class="home-weekly__label">Wednesday &middot; New</p>
             <div class="home-weekly__event">
-              <h3>Reverse Happy Hour</h3>
-              <span class="home-weekly__time">9&ndash;10 PM</span>
-              <p>Late-night happy hour pricing to give Wednesday a little extra energy.</p>
+              <h3>All-Day Happy Hour</h3>
+              <span class="home-weekly__time">5&ndash;10 PM &middot; Open to close</span>
+              <p>Enjoy happy hour pricing throughout the entire evening.</p>
+            </div>
+            <div class="home-weekly__event">
+              <h3>Free Pool</h3>
+              <span class="home-weekly__time">Every Wednesday</span>
+              <p>Grab a cue and enjoy free casual pool during business hours.</p>
+            </div>
+            <div class="home-weekly__event">
+              <h3>Weekly Pool Tournament</h3>
+              <span class="home-weekly__time">$10 entry fee</span>
+              <p>Bring your best game and join the weekly competition.</p>
             </div>
           </li>
           <li class="home-weekly__day">
@@ -914,7 +924,7 @@
   <script src="assets/js/business-hours.js?v=4"></script>
   <script src="/assets/js/footer-config.js?v=3"></script>
   <script src="/assets/js/site-footer.js"></script>
-  <script src="assets/js/promotions-data.js?v=3"></script>
+  <script src="assets/js/promotions-data.js?v=4"></script>
   <script src="assets/js/promotions-render.js?v=3"></script>
 </body>
 </html>
