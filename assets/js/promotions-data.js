@@ -5,9 +5,23 @@
     heading: {
       eyebrow: "Weekly favorites at Koa's",
       title: "More reasons to meet at Koa's.",
-      copy: "Make Tuesday your weekly meet-up, enjoy Wednesday specials and pool, then discover the rotating live music and DJ lineup at Koa's After Dark."
+      copy: "Start the week with Monday line dancing, enjoy Tuesday Lotería and Latin music, Wednesday pool and happy hour, and discover the rotating weekend lineup."
     },
     items: [
+      {
+        id: "line-dancing-mondays",
+        active: true,
+        status: "Every Monday",
+        statusTone: "live",
+        eyebrow: "Line Dancing",
+        title: "Find your rhythm at Koa’s.",
+        description: "Kick off the week with line dancing, music, movement, and good company. Bring your friends and make Monday a Koa’s night.",
+        meta: ["Doors open at 5 PM", "Check calendar for dance times"],
+        ctaLabel: "See Monday’s Lineup",
+        href: "/#line-dancing-mondays",
+        theme: "dance",
+        imageKey: "promoMondayDance"
+      },
       {
         id: "latin-tuesdays",
         active: true,

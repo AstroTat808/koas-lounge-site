@@ -212,27 +212,30 @@
       text-transform: uppercase;
     }
     .home-monday__art--photo {
-      display: block;
+      display: flex;
+      align-items: stretch;
       padding: 0;
-      min-height: 300px;
+      min-height: 0;
+      background: #10141e;
     }
     .home-monday__art--photo img {
-      position: absolute;
-      inset: 0;
+      position: static;
       display: block;
       width: 100%;
-      height: 100%;
+      height: auto;
+      min-width: 0;
       object-fit: cover;
       object-position: center;
+      aspect-ratio: 16 / 9;
     }
     @media (max-width: 760px) {
       .home-monday__art--photo {
-        min-height: 0;
-        aspect-ratio: 16 / 9;
+        display: block;
         grid-row: 1;
       }
       .home-monday__art--photo img {
-        object-fit: cover;
+        width: 100%;
+        height: auto;
       }
     }
     .home-stage__monday-link {
@@ -641,7 +644,7 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/site-footer.css">
-  <link rel="stylesheet" href="assets/css/promotions.css?v=6">
+  <link rel="stylesheet" href="assets/css/promotions.css?v=7">
   <link rel="stylesheet" href="assets/css/home-page.css">
   <link rel="stylesheet" href="assets/css/home-calendar.css?v=1">
 </head>
@@ -775,7 +778,7 @@
             <a class="btn" href="#home-calendar-heading">See the Event Calendar</a>
           </div>
           <div class="home-monday__art home-monday__art--photo">
-            <img src="/assets/images/promo-monday-line-dancing.webp" alt="Illustration of line dancers in a neon-lit tropical lounge" width="1199" height="675" loading="lazy" decoding="async">
+            <img src="/assets/images/promo-monday-line-dancing.webp?v=2" alt="Illustration of line dancers in a neon-lit tropical lounge" width="1199" height="675" loading="eager" decoding="async">
           </div>
         </div>
       </div>
@@ -944,7 +947,7 @@
   </main>
 
   <script src="assets/js/app.js"></script>
-  <script src="assets/js/site-config.js?v=6"></script>
+  <script src="assets/js/site-config.js?v=7"></script>
   <script src="assets/js/image-config.js"></script>
   <script src="assets/js/home-events.js?v=12"></script>
   <div data-site-footer></div>
@@ -952,7 +955,7 @@
   <script src="assets/js/business-hours.js?v=4"></script>
   <script src="/assets/js/footer-config.js?v=3"></script>
   <script src="/assets/js/site-footer.js"></script>
-  <script src="assets/js/promotions-data.js?v=5"></script>
+  <script src="assets/js/promotions-data.js?v=7"></script>
   <script src="assets/js/promotions-render.js?v=3"></script>
 </body>
 </html>
