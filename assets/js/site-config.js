@@ -17,7 +17,7 @@ window.SITE_CONFIG = {
 
     galleryOne: "assets/images/berry-cocktail.jpg",
     galleryTwo: "assets/images/citrus-cocktail.jpg",
-    galleryThree: "assets/images/promo-game-nights.png",
+    galleryThree: "assets/images/live-music.jpg",
 
     promoAfterDark: "assets/images/promo-after-dark.png",
     promoGameNights: "assets/images/promo-game-nights.png"
