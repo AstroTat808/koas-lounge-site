@@ -33,7 +33,8 @@
         meta: ["Happy hour: 5–10 PM", "Free pool", "$10 tournament entry"],
         ctaLabel: "See Wednesday's Lineup",
         href: "/#wednesday-at-koas",
-        theme: "pool"
+        theme: "pool",
+        imageKey: "promoWednesdayPool"
       },
       {
         id: "after-dark",
