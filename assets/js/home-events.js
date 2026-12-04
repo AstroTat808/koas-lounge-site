@@ -428,6 +428,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const includesAny = (...terms) => terms.some(term => text.includes(term));
 
     if (includesAny("line dancing", "line dance", "line-dancing")) return "line dancing";
+    if (/loter[ií]a/i.test(title)) return "loteria";
+    if (/latin music/i.test(title)) return "latin music";
+    if (/happy hour/i.test(title)) return "happy hour";
     if (includesAny("karaoke")) return "karaoke";
     if (includesAny("brunch", "mimosa")) return "brunch";
     if (includesAny("mario kart")) return "mario kart";
@@ -459,6 +462,9 @@ document.addEventListener("DOMContentLoaded", () => {
   function getTypeLabel(type) {
     switch (type) {
       case "line dancing": return "Line Dancing";
+      case "loteria": return "Lotería";
+      case "latin music": return "Latin Music Night";
+      case "happy hour": return "Happy Hour";
       case "karaoke": return "Karaoke Night";
       case "dj": return "DJ Night";
       case "brunch": return "Brunch";
