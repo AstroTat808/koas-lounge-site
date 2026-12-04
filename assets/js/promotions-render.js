@@ -78,7 +78,7 @@
       '<section class="koa-promotions koa-promotions--compact" aria-labelledby="koa-coming-title">' +
         '<div class="container koa-promotions__container">' +
           '<header class="koa-promotions__compact-header">' +
-            '<div><span class="koa-promotions__eyebrow">Coming soon + recurring events</span><h2 id="koa-coming-title">Keep an eye on what is next.</h2></div>' +
+            '<div><span class="koa-promotions__eyebrow">Weekly favorites + weekend nights</span><h2 id="koa-coming-title">Make plans for your next night out.</h2></div>' +
             '<a href="/after-dark.html">#MeetMeAtKoas <span aria-hidden="true">→</span></a>' +
           '</header>' +
           '<div class="koa-promotions__grid">' + active.map(function (item) { return cardMarkup(item, true); }).join("") + '</div>' +
