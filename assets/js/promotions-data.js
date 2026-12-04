@@ -5,7 +5,7 @@
     heading: {
       eyebrow: "Weekly favorites at Koa's",
       title: "More reasons to meet at Koa's.",
-      copy: "Make Tuesday your midweek meet-up, then discover the rotating live music and DJ lineup at Koa's After Dark."
+      copy: "Make Tuesday your weekly meet-up, then discover the rotating live music and DJ lineup at Koa's After Dark."
     },
     items: [
       {
@@ -15,7 +15,7 @@
         statusTone: "live",
         eyebrow: "Lotería + Latin Music",
         title: "Make Tuesday a Koa’s night.",
-        description: "Bring your friends for Lotería (Mexican bingo), then enjoy Latin music and good company. New to Lotería? We’ll show you how to play.",
+        description: "Bring your friends for Lotería (Mexican bingo), Latin music, and good company. New to Lotería? We’ll show you how to play.",
         meta: ["Lotería: 5:30–7 PM", "Latin music: 6–9 PM"],
         ctaLabel: "Explore the Weekly Lineup",
         href: "/#weekly-entertainment",
