@@ -3,24 +3,24 @@
 
   window.KOA_PROMOTIONS = {
     heading: {
-      eyebrow: "What is next at Koa's",
+      eyebrow: "Weekly favorites at Koa's",
       title: "More reasons to meet at Koa's.",
-      copy: "New experiences are taking shape at the lounge—from game-night competition to a bigger After Dark identity."
+      copy: "Make Tuesday your midweek meet-up, then discover the rotating live music and DJ lineup at Koa's After Dark."
     },
     items: [
       {
-        id: "game-nights",
+        id: "latin-tuesdays",
         active: true,
-        status: "Coming Soon",
-        statusTone: "soon",
-        eyebrow: "Koa's Game Nights",
-        title: "Mario Kart tournaments and game nights",
-        description: "Nintendo Switch racing, friendly competition, music, and the kind of bragging rights that last until the next rematch.",
-        meta: ["Nintendo Switch", "Tournament format", "Group-friendly"],
-        ctaLabel: "Get Game Night Updates",
-        href: "/game-nights.html",
-        theme: "race",
-        imageKey: "promoGameNights"
+        status: "Every Tuesday",
+        statusTone: "live",
+        eyebrow: "Lotería + Latin Music",
+        title: "Make Tuesday a Koa’s night.",
+        description: "Bring your friends for Lotería (Mexican bingo), then enjoy Latin music and good company. New to Lotería? We’ll show you how to play.",
+        meta: ["Lotería: 5:30–7 PM", "Latin music: 6–9 PM"],
+        ctaLabel: "Explore the Weekly Lineup",
+        href: "/#weekly-entertainment",
+        theme: "latin",
+        imageKey: "galleryTwo"
       },
       {
         id: "after-dark",
