@@ -19,6 +19,25 @@
   status = 301
   force = true
 
+# Temporarily retire the undated Game Nights campaign; retain its source and prior submissions.
+[[redirects]]
+  from = "/game-nights.html"
+  to = "/#weekly-entertainment"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/game-nights"
+  to = "/#weekly-entertainment"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/game-night-success.html"
+  to = "/#weekly-entertainment"
+  status = 302
+  force = true
+
 [[headers]]
   for = "/admin/*"
   [headers.values]
