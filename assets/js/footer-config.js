@@ -28,7 +28,6 @@
       { label: "Events", href: "/events.html" },
       { label: "Koa's After Dark", href: "/after-dark.html" },
       { label: "Game Nights", href: "/game-nights.html" },
-      { label: "Draft Parties", href: "/draft-parties.html" },
       { label: "Menu", href: "/menu.html" },
       { label: "Contact", href: "/contact.html" },
       { label: "Band Booking", href: "/band-booking.html" }
