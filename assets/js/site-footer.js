@@ -6,7 +6,7 @@
     hours: [
       { days: [0], label: "Sunday", open: null, close: null, display: "Closed" },
       { days: [1, 2, 3, 4], label: "Monday–Thursday", open: "17:00", close: "22:00", display: "5 PM – 10 PM" },
-      { days: [5, 6], label: "Friday–Saturday", open: "17:00", close: "24:00", display: "5 PM – 12 AM" }
+      { days: [5, 6], label: "Friday–Saturday", open: "17:00", close: "25:30", display: "5 PM – 1:30 AM" }
     ],
     recurringHours: []
   };
@@ -105,7 +105,7 @@
               '<span class="koa-footer__eyebrow">Hours</span>' +
               '<h3 id="koa-hours-title">Plan your visit</h3>' +
               '<ul>' + hoursMarkup(business) + '</ul>' +
-              '<p>All times shown in Hawaiʻi Standard Time.</p>' +
+              '<p>All times HST. Friday and Saturday close at 1:30 AM the following morning.</p>' +
             '</section>' +
 
             '<nav class="koa-footer__panel koa-footer__nav" aria-labelledby="koa-explore-title">' +
@@ -175,6 +175,12 @@
     return Number(pieces[0]) * 60 + Number(pieces[1]);
   }
 
+  function closeMinutes(rule) {
+    var open = toMinutes(rule.open);
+    var close = toMinutes(rule.close);
+    return close <= open ? close + 1440 : close;
+  }
+
   function getRecurringRule(business, now) {
     return (business.recurringHours || []).find(function (rule) {
       return rule.day === now.weekday && rule.occurrence === now.occurrence;
@@ -198,7 +204,15 @@
     }
 
     var timezone = business.timezone || fallbackBusiness.timezone;
-    var now = getHawaiiNow(timezone);
+    var instant = new Date();
+    var now = getHawaiiNow(timezone, instant);
+    var yesterday = getHawaiiNow(timezone, new Date(instant.getTime() - 86400000));
+    var previousRule = getRecurringRule(business, yesterday) || getRegularRule(business, yesterday.weekday);
+    if (previousRule && previousRule.open && previousRule.close &&
+        now.minutes + 1440 >= toMinutes(previousRule.open) &&
+        now.minutes + 1440 < closeMinutes(previousRule)) {
+      return { open: true, label: "Open Now", detail: "Tonight's hours: " + previousRule.display };
+    }
     var rule = getRecurringRule(business, now) || getRegularRule(business, now.weekday);
 
     if (!rule || !rule.open || !rule.close) {
@@ -210,7 +224,7 @@
     }
 
     var open = toMinutes(rule.open);
-    var close = toMinutes(rule.close);
+    var close = closeMinutes(rule);
     var isOpen = now.minutes >= open && now.minutes < close;
     var eventPrefix = rule.eventName ? rule.eventName + " · " : "Today's hours: ";
 

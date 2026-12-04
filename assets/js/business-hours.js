@@ -46,6 +46,12 @@
     return Number(pieces[0]) * 60 + Number(pieces[1]);
   }
 
+  function closeMinutes(rule) {
+    var open = toMinutes(rule.open);
+    var close = toMinutes(rule.close);
+    return close <= open ? close + 1440 : close;
+  }
+
   function getRecurringRule(now, config) {
     return (config.recurringHours || []).find(function (rule) {
       return rule.day === now.weekday && rule.occurrence === now.occurrence;
@@ -72,7 +78,20 @@
       };
     }
 
-    var now = getHawaiiParts(date, config);
+    var instant = date || new Date();
+    var now = getHawaiiParts(instant, config);
+    // Hawaiʻi has no daylight saving time. The previous local date is 24 hours earlier.
+    var yesterday = getHawaiiParts(new Date(instant.getTime() - 86400000), config);
+    var previousRule = getTodayRule(yesterday, config);
+    if (previousRule && previousRule.open && previousRule.close &&
+        now.minutes + 1440 >= toMinutes(previousRule.open) &&
+        now.minutes + 1440 < closeMinutes(previousRule)) {
+      return {
+        open: true,
+        text: "Open Now",
+        detail: "Tonight's hours: " + previousRule.display
+      };
+    }
     var rule = getTodayRule(now, config);
 
     if (!rule || !rule.open || !rule.close) {
@@ -84,7 +103,7 @@
     }
 
     var open = toMinutes(rule.open);
-    var close = toMinutes(rule.close);
+    var close = closeMinutes(rule);
     var isOpen = now.minutes >= open && now.minutes < close;
     var eventPrefix = rule.eventName ? rule.eventName + " · " : "Today's hours: ";
 
