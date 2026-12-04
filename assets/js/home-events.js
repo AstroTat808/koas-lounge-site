@@ -427,6 +427,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const text = [title, description, ...(categories || [])].join(" ").toLowerCase();
     const includesAny = (...terms) => terms.some(term => text.includes(term));
 
+    if (includesAny("line dancing", "line dance", "line-dancing")) return "line dancing";
     if (includesAny("karaoke")) return "karaoke";
     if (includesAny("brunch", "mimosa")) return "brunch";
     if (includesAny("mario kart")) return "mario kart";
@@ -457,6 +458,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function getTypeLabel(type) {
     switch (type) {
+      case "line dancing": return "Line Dancing";
       case "karaoke": return "Karaoke Night";
       case "dj": return "DJ Night";
       case "brunch": return "Brunch";
