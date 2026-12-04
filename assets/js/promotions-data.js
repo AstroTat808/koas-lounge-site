@@ -5,7 +5,7 @@
     heading: {
       eyebrow: "What is next at Koa's",
       title: "More reasons to meet at Koa's.",
-      copy: "New experiences are taking shape at the lounge—from game-night competition to private draft parties and a bigger After Dark identity."
+      copy: "New experiences are taking shape at the lounge—from game-night competition to a bigger After Dark identity."
     },
     items: [
       {
@@ -21,20 +21,6 @@
         href: "/game-nights.html",
         theme: "race",
         imageKey: "promoGameNights"
-      },
-      {
-        id: "draft-parties",
-        active: true,
-        status: "Now Booking",
-        statusTone: "booking",
-        eyebrow: "Fantasy Football",
-        title: "Give your league a better draft room",
-        description: "Bring the rivalry, your draft board, and the whole league. We will help you plan a draft party built around your group.",
-        meta: ["Group seating", "Display requests", "Custom planning"],
-        ctaLabel: "Request a Draft Party",
-        href: "/draft-parties.html",
-        theme: "field",
-        imageKey: "promoDraftParties"
       },
       {
         id: "after-dark",
