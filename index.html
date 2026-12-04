@@ -11,7 +11,7 @@
   <title>Koa's Lounge | Live Music, DJs, Cocktails & Late Nights in Pāhoa</title>
   <meta
     name="description"
-    content="Koa's Lounge in Pāhoa, Hawaiʻi features Monday line dancing, live music, DJs, handcrafted cocktails, and late-night energy. See what's happening tonight."
+    content="Koa's Lounge in Pāhoa, Hawaiʻi features Monday line dancing, Tuesday Lotería and Latin music, Thursday karaoke, live bands, DJs, and handcrafted cocktails. See what's happening tonight."
   />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -24,6 +24,115 @@
   <link rel="stylesheet" href="assets/css/styles.css?v=6" />
 
   <style>
+    /* Weekly entertainment guide */
+    .home-weekly {
+      padding: clamp(36px, 6vw, 72px) 0 0;
+      scroll-margin-top: 100px;
+    }
+    .home-weekly__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+    .home-weekly__header h2 {
+      margin: 8px 0 0;
+      color: #fff;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.5rem, 5vw, 4.4rem);
+      line-height: 1;
+      letter-spacing: -0.035em;
+    }
+    .home-weekly__header p:last-child {
+      max-width: 37ch;
+      margin: 0;
+      color: rgba(255,255,255,0.76);
+      line-height: 1.65;
+    }
+    .home-weekly__grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .home-weekly__day {
+      min-width: 0;
+      padding: clamp(20px, 2.8vw, 30px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(105,246,237,0.055), rgba(183,136,255,0.06)), #10141e;
+    }
+    .home-weekly__day--new {
+      border-color: rgba(105,246,237,0.5);
+      background: linear-gradient(145deg, rgba(105,246,237,0.13), rgba(183,136,255,0.1)), #10141e;
+    }
+    .home-weekly__day--weekend {
+      background: linear-gradient(145deg, rgba(183,136,255,0.15), rgba(105,246,237,0.035)), #10141e;
+    }
+    .home-weekly__label {
+      margin: 0 0 17px;
+      color: #69f6ed;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .home-weekly__day h3 {
+      margin: 0 0 6px;
+      color: #fff;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.65rem, 2.6vw, 2.3rem);
+      line-height: 1.1;
+    }
+    .home-weekly__event + .home-weekly__event {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    .home-weekly__time {
+      display: block;
+      color: #d5bcff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .home-weekly__event p {
+      margin: 9px 0 0;
+      color: rgba(255,255,255,0.75);
+      font-size: 0.94rem;
+      line-height: 1.6;
+    }
+    .home-weekly__footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 22px;
+    }
+    .home-weekly__footer p {
+      max-width: 65ch;
+      margin: 0;
+      color: rgba(255,255,255,0.76);
+      font-size: 0.89rem;
+      line-height: 1.6;
+    }
+    .home-weekly a:focus-visible {
+      outline: 2px solid #69f6ed;
+      outline-offset: 5px;
+    }
+    @media (max-width: 1000px) {
+      .home-weekly__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .home-weekly__header { display: block; }
+      .home-weekly__header p:last-child { margin-top: 14px; }
+      .home-weekly__grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
     /* Weekly line dancing feature */
     .home-monday {
       padding: clamp(30px, 5vw, 64px) 0 0;
@@ -503,7 +612,7 @@
     }
   </style>
   <link rel="stylesheet" href="/assets/css/site-footer.css">
-  <link rel="stylesheet" href="assets/css/promotions.css">
+  <link rel="stylesheet" href="assets/css/promotions.css?v=3">
   <link rel="stylesheet" href="assets/css/home-page.css">
   <link rel="stylesheet" href="assets/css/home-calendar.css?v=1">
 </head>
@@ -559,7 +668,7 @@
 
       <p class="home-stage__brandline">Cocktails &middot; Live Music &middot; After Dark</p>
       <h1 id="home-stage-title">P&#257;hoa&rsquo;s night <span>starts here.</span></h1>
-      <p class="home-stage__lead">Craft cocktails, live bands, DJs, dancing, game nights, and the kind of local energy that turns one drink into a full night out.</p>
+      <p class="home-stage__lead">Craft cocktails, live bands, DJs, line dancing, Lotería, karaoke, and the kind of local energy that turns one drink into a full night out.</p>
 
       <div class="home-stage__actions">
         <a class="btn" href="events.html">See What&rsquo;s Happening</a>
@@ -609,9 +718,9 @@
 
   '<div class="home-stage__rail" aria-label="Quick highlights">
     <div class="container home-stage__rail-inner">
-      <a class="home-stage__rail-item" href="events.html">
+      <a class="home-stage__rail-item" href="#weekly-entertainment">
         <span class="home-stage__rail-number">01</span>
-        <span class="home-stage__rail-copy"><strong>Live calendar</strong><span>See tonight and what&rsquo;s next</span></span>
+        <span class="home-stage__rail-copy"><strong>Weekly entertainment</strong><span>See what&rsquo;s on every night</span></span>
       </a>
       <a class="home-stage__rail-item" href="about.html">
         <span class="home-stage__rail-number">02</span>
@@ -644,6 +753,77 @@
       </div>
     </section>
 
+    <section class="home-weekly" id="weekly-entertainment" aria-labelledby="weekly-entertainment-title">
+      <div class="container">
+        <header class="home-weekly__header">
+          <div>
+            <p class="home-monday__eyebrow">Your weekly lineup &middot; #MeetMeAtKoas</p>
+            <h2 id="weekly-entertainment-title">Make it a Koa's night.</h2>
+          </div>
+          <p>From your first step on the dance floor to your favorite song on the mic, find a reason to get together all week long.</p>
+        </header>
+        <ul class="home-weekly__grid" aria-label="Regular weekly entertainment">
+          <li class="home-weekly__day home-weekly__day--new">
+            <p class="home-weekly__label">Monday &middot; New</p>
+            <div class="home-weekly__event">
+              <h3>Line Dancing</h3>
+              <span class="home-weekly__time">Check calendar for session times</span>
+              <p>Get moving, find your rhythm, and start the week with your people.</p>
+            </div>
+          </li>
+          <li class="home-weekly__day">
+            <p class="home-weekly__label">Tuesday</p>
+            <div class="home-weekly__event">
+              <h3>Lotería</h3>
+              <span class="home-weekly__time">5:30&ndash;7 PM</span>
+              <p>Mexican bingo, friendly competition, and prizes. Learn as you play.</p>
+            </div>
+            <div class="home-weekly__event">
+              <h3>Latin Music Night</h3>
+              <span class="home-weekly__time">6&ndash;9 PM</span>
+              <p>Latin rhythms and good company all evening.</p>
+            </div>
+          </li>
+          <li class="home-weekly__day">
+            <p class="home-weekly__label">Wednesday</p>
+            <div class="home-weekly__event">
+              <h3>Reverse Happy Hour</h3>
+              <span class="home-weekly__time">9&ndash;10 PM</span>
+              <p>Late-night happy hour pricing to give Wednesday a little extra energy.</p>
+            </div>
+          </li>
+          <li class="home-weekly__day">
+            <p class="home-weekly__label">Thursday</p>
+            <div class="home-weekly__event">
+              <h3>Karaoke Night</h3>
+              <span class="home-weekly__time">6&ndash;10 PM &middot; No cover</span>
+              <p>Pick your song, take the mic, and sing with the Koa's crowd.</p>
+            </div>
+          </li>
+          <li class="home-weekly__day home-weekly__day--weekend">
+            <p class="home-weekly__label">Friday</p>
+            <div class="home-weekly__event">
+              <h3>Live Music &amp; After Dark</h3>
+              <span class="home-weekly__time">Rotating lineup</span>
+              <p>Discover the bands, DJs, and special events on this Friday's calendar.</p>
+            </div>
+          </li>
+          <li class="home-weekly__day home-weekly__day--weekend">
+            <p class="home-weekly__label">Saturday</p>
+            <div class="home-weekly__event">
+              <h3>Weekend at Koa's</h3>
+              <span class="home-weekly__time">Rotating lineup</span>
+              <p>See who is playing and make your Saturday plans.</p>
+            </div>
+          </li>
+        </ul>
+        <div class="home-weekly__footer">
+          <p><strong>All times Hawaiʻi time (HST).</strong> Closed Sundays. The regular lineup may change for holidays or special events; see the live calendar below for the latest dates, times, and event details.</p>
+          <a class="btn" href="#home-calendar-heading">See What's Coming Up</a>
+        </div>
+      </div>
+    </section>
+
     <section class="home-calendar-section" aria-labelledby="home-calendar-heading">
   <div class="container">
     <header class="home-calendar-section__header">
@@ -652,7 +832,7 @@
         <h2 id="home-calendar-heading">Choose your next night at Koa's.</h2>
       </div>
       <div>
-        <p>Browse the live Office 365 calendar, choose any date, and see every event scheduled for that day without leaving the homepage.</p>
+        <p>Choose any date to see upcoming entertainment, event times, and special events without leaving the homepage.</p>
         <div class="home-calendar-section__actions">
           <a class="btn" href="events.html">View Full Events Page</a>
         </div>
@@ -699,7 +879,7 @@
           <div class="home-cta__card">
             <h3>See What’s Coming Up</h3>
             <p>
-              Browse the live event calendar for DJ nights, live bands, karaoke, special events, and more.
+              Browse the live event calendar for line dancing, Lotería, Latin music, karaoke, live bands, DJs, and special events.
             </p>
             <div class="home-cta__actions">
               <a class="btn" href="events.html">View Events</a>
@@ -732,9 +912,9 @@
   <div data-site-footer></div>
   <script src="assets/js/business-config.js?v=5"></script>
   <script src="assets/js/business-hours.js?v=4"></script>
-  <script src="/assets/js/footer-config.js"></script>
+  <script src="/assets/js/footer-config.js?v=3"></script>
   <script src="/assets/js/site-footer.js"></script>
-  <script src="assets/js/promotions-data.js"></script>
-  <script src="assets/js/promotions-render.js"></script>
+  <script src="assets/js/promotions-data.js?v=3"></script>
+  <script src="assets/js/promotions-render.js?v=3"></script>
 </body>
 </html>
