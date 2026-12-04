@@ -77,7 +77,7 @@
 
 .koa-promotions__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.1rem;
 }
 
@@ -183,6 +183,38 @@
 .koa-promo-card--latin .koa-promo-card__orb--two { background: var(--promo-purple); }
 .koa-promo-card--latin .koa-promo-card__symbol::before { content: "TUE"; }
 
+.koa-promo-card--pool .koa-promo-card__art {
+  background: radial-gradient(ellipse at 22% 18%, rgba(103,242,227,.22), transparent 55%),
+              radial-gradient(ellipse at 82% 78%, rgba(142,99,255,.28), transparent 55%),
+              linear-gradient(135deg, #102c29, #111624 70%);
+}
+.koa-promo-card--pool .koa-promo-card__art::after {
+  z-index: 1;
+  background: repeating-linear-gradient(135deg, transparent 0 30px, rgba(255,255,255,.04) 30px 31px);
+}
+.koa-promo-card--pool .koa-promo-card__orb--one { background: var(--promo-aqua); }
+.koa-promo-card--pool .koa-promo-card__orb--two { background: var(--promo-purple); }
+.koa-promo-card--pool .koa-promo-card__symbol {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  right: calc(50% - 58px);
+  bottom: calc(50% - 58px);
+  background: radial-gradient(circle at 33% 25%, #434c58 0%, #191e28 38%, #080c11 76%);
+  border: 1px solid rgba(255,255,255,.24);
+  box-shadow: 0 14px 28px rgba(0,0,0,.55), inset 0 0 16px rgba(0,0,0,.5);
+  backdrop-filter: none;
+}
+.koa-promo-card--pool .koa-promo-card__symbol::before {
+  content: "8";
+  inset: 30px;
+  border-radius: 50%;
+  color: #10141e;
+  background: #f6f8fa;
+  font-size: 2.1rem;
+  line-height: 1;
+  letter-spacing: 0;
+}
 .koa-promo-card--night .koa-promo-card__art::after {
   z-index: 1;
   background:
@@ -326,7 +358,7 @@
 .koa-promo-card.is-compact h3 { font-size: clamp(1.45rem, 2vw, 1.95rem); }
 
 @media (max-width: 1100px) {
-  .koa-promotions__grid { grid-template-columns: 1fr; }
+  .koa-promotions__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .koa-promotions__hashtag { grid-template-columns: 1fr; }
 }
 
@@ -340,6 +372,7 @@
 }
 
 @media (max-width: 720px) {
+  .koa-promotions__grid { grid-template-columns: minmax(0, 1fr); }
   .koa-promo-card__art,
   .koa-promo-card.is-compact .koa-promo-card__art { height: 210px; }
   .koa-promo-card__body { padding: 1.3rem 1.2rem 1.35rem; }
