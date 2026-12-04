@@ -12,8 +12,7 @@
         display: "Closed except 4th & 5th Sundays",
         statusDetail: "Closed today · Open 4th Sunday 3 PM–8 PM and 5th Sunday 2 PM–6 PM"
       },
-      { days: [1], label: "Monday", open: null, close: null, display: "Closed" },
-      { days: [2, 3, 4], label: "Tuesday–Thursday", open: "17:00", close: "22:00", display: "5 PM – 10 PM" },
+      { days: [1, 2, 3, 4], label: "Monday–Thursday", open: "17:00", close: "22:00", display: "5 PM – 10 PM" },
       { days: [5, 6], label: "Friday–Saturday", open: "17:00", close: "24:00", display: "5 PM – 12 AM" }
     ],
     recurringHours: [
