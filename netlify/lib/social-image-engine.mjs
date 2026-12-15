@@ -10,7 +10,8 @@ export const uuid=v=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-
 export const month=()=>new Date().toISOString().slice(0,7);
 export const json=(body,status=200)=>Response.json(body,{status,headers});
 export function settings(){
- const limit=int(env("SOCIAL_IMAGE_MONTHLY_LIMIT_CENTS"),0,100000,0);
+ const rawLimit=env("SOCIAL_IMAGE_MONTHLY_LIMIT_CENTS");
+ const limit=rawLimit==null?1000:int(rawLimit,0,100000,0);
  const reserve=int(env("SOCIAL_IMAGE_RESERVE_CENTS"),100,100000,100);
  const key=env("SOCIAL_OPENAI_API_KEY"),db=env("SOCIAL_DATABASE_URL");
  return {limit,reserve,key,db,enabled:env("SOCIAL_IMAGE_ENABLED")==="true"&&!!key&&!!db&&limit>=reserve};
@@ -28,7 +29,7 @@ export async function usageStatus(sql,c){
  const rows=await sql`SELECT reserved_cents FROM social_image_months WHERE month_key=${m}`;
  const jobs=await sql`SELECT id,title,size,status,reserved_cents,estimated_cents,asset_id,error_message,created_at,updated_at FROM social_image_jobs WHERE month_key=${m} ORDER BY created_at DESC LIMIT 100`;
  const total=await sql`SELECT count(*)::int AS requests, count(*) FILTER (WHERE status='succeeded')::int AS completed, coalesce(sum(estimated_cents),0)::bigint AS estimated_cents FROM social_image_jobs WHERE month_key=${m}`;
- return {month:m,enabled:c.enabled,model:MODEL,limitCents:c.limit,reserveCents:c.reserve,reservedCents:Number(rows[0]?.reserved_cents||0),estimatedCents:Number(total[0]?.estimated_cents||0),requests:Number(total[0]?.requests||0),completed:Number(total[0]?.completed||0),jobs};
+ return {month:m,ledgerConnected:true,enabled:c.enabled,model:MODEL,limitCents:c.limit,reserveCents:c.reserve,reservedCents:Number(rows[0]?.reserved_cents||0),estimatedCents:Number(total[0]?.estimated_cents||0),requests:Number(total[0]?.requests||0),completed:Number(total[0]?.completed||0),jobs};
 }
 export function estimate(usage){
  if(!usage||!Number.isInteger(usage.input_tokens)||!Number.isInteger(usage.output_tokens)||usage.input_tokens<0||usage.output_tokens<0)return null;
