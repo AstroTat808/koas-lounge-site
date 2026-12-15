@@ -63,6 +63,7 @@ function render(){
  if(artwork){if(!art)throw Error("Upload or select an original feed graphic.");layerImage("art",art,70,top+5,w-140,safeH-112);if(logo)layerImage("logo",logo,w/2-110,top+safeH-90,220,82);}
  else{
  if(!logo)throw Error("Original logo could not be loaded. Try refreshing.");
+ if(!window.koaStudio?.drawPoster({w,h,top,safeH,t,accent,secondary,title,when,detail})){
  const logoH=story?145:96,tagH=story?42:30;layerImage("logo",logo,w/2-205,top+4,410,logoH);
  let y=top+logoH+12;
  fitText(t.tag||"MEET ME AT KOA’S",{x:w/2,y,w:w-160,h:tagH,size:story?30:24,min:18,weight:"800",family:brand.bodyFont,color:accent});y+=tagH+9;
@@ -76,8 +77,9 @@ function render(){
  fitText(brand.address+" · "+brand.age,{x:w/2,y:endY+17,w:w-160,h:45,size:32,min:23,weight:"600",family:brand.bodyFont,color:accent});
  fitText(brand.handle,{x:w/2,y:endY+62,w:w-160,h:39,size:28,min:20,weight:"600",family:brand.bodyFont});
  }
+ }
  window.koaEditor?.drawExtras();$("download").disabled=false;text($("render-status"),w+" × "+h+" JPEG · ready to export"+(art?" · original artwork":" · illustrated layout"));
- }catch(e){$("download").disabled=true;text($("render-status"),e.message);}finally{window.koaEditor?.afterRender();}
+ }catch(e){$("download").disabled=true;text($("render-status"),e.message);}finally{window.koaEditor?.afterRender();window.koaStudio?.sync();}
 }
 function pointOnCanvas(e){const r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};}
 function setLayer(id){$("move-layer").value=id;$("layer-scale").value=Math.round((layerOffsets[id]?.scale||1)*100);window.koaEditor?.syncSelection(id);}
