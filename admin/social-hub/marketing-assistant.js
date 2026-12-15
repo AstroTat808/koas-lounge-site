@@ -23,6 +23,8 @@ function analyze(now=Date.now()){
   if(["band","dj","special"].includes(template.id)){score+=8;reasons.push("Rotating or special-event lineup benefits from event-specific promotion.");}
   if(/\$\s*\d|cover|tickets|admission/i.test(event.description||"")){score+=7;reasons.push("Possible ticket or cover-charge details; verify promotional copy.");}
   if(approved.length===3){score=Math.max(0,score-35);reasons.push("All three promotion stages have local approval records.");}
+  const signal=window.koaPerformance?.weekdaySignal(eventDay);
+  if(signal&&signal.delta<=-15){score+=10;reasons.push("Most recent imported "+new Intl.DateTimeFormat("en-US",{weekday:"long",timeZone:"UTC"}).format(new Date(signal.lastDate+"T12:00:00Z"))+" ("+signal.lastDate+") had net sales "+Math.abs(signal.delta).toFixed(1)+"% below the median of "+signal.count+" earlier matching weekdays. Consider additional promotion; this is not attribution to an event.");}
   const actionStage=(due.length?due[due.length-1]:upcoming[0])||null;
   suggestions.push({event,hours,score:Math.min(100,score),reasons,stage:actionStage});
  }
@@ -42,7 +44,7 @@ function renderAssistant(){
    else{await chooseEvent(item.event);$("format").value=item.stage?.kind.format||"story";render();caption();$("canvas").scrollIntoView({block:"center",behavior:"smooth"});}
   });card.append(button);list.append(card);
  }
- text($("assistant-status"),ranked.length+" upcoming event(s) assessed. Uses live calendar data and local approval records only; no automatic posting or sales predictions.");
+ text($("assistant-status"),ranked.length+" upcoming event(s) assessed. Uses the calendar, local approvals and available imported weekday sales signals; no automatic posting, causal attribution or sales predictions.");
 }
 $("assistant-refresh").onclick=renderAssistant;
 window.addEventListener("koas-calendar-updated",renderAssistant);
